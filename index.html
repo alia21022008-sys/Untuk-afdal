@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Abg Sayang — Good Night</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tone.js untuk musik latar ambient lembut -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0B1120',
+            navycard: '#131C31',
+            navylight: '#1E293B',
+            gold: '#D4AF37',
+            goldsoft: '#E5C76B',
+            cream: '#F8FAFC',
+            muted: '#94A3B8',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .stars-bg {
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 20%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 35% 65%, rgba(212, 175, 55, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 70% 15%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 85% 50%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 55% 85%, rgba(212, 175, 55, 0.5), transparent),
+        radial-gradient(1px 1px at 25% 90%, rgba(255, 255, 255, 0.6), transparent);
+      background-size: 320px 320px;
+    }
+
+    .glass-card {
+      background: rgba(19, 28, 49, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.16);
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="stars-bg min-h-screen selection:bg-gold/30 selection:text-cream">
+
+  <!-- Tombol Musik Latar Lembut -->
+  <button
+    id="musicBtn"
+    onclick="toggleMusic()"
+    aria-label="Putar atau jeda musik latar"
+    class="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full border border-gold/35 bg-navycard/90 px-3.5 py-2 text-xs font-medium text-cream shadow-lg backdrop-blur-md transition hover:border-gold hover:bg-navylight"
+  >
+    <span id="musicDot" class="h-2 w-2 rounded-full bg-muted"></span>
+    <span id="musicLabel">Musik Malam</span>
+  </button>
+
+  <!-- HALAMAN 1: SAMPUL -->
+  <section id="cover" class="relative flex min-h-screen flex-col items-center justify-center px-6 py-16 text-center">
+    <div class="mx-auto max-w-md fade-in-up">
+      <p class="mb-3 text-xs uppercase tracking-[0.28em] text-goldsoft">
+        Good Night • Untuk Abg Sayang
+      </p>
+
+      <h1 class="font-serif text-4xl font-semibold leading-tight text-cream sm:text-5xl">
+        Buat Abg yang Selalu di Hati
+      </h1>
+
+      <div class="mx-auto my-5 h-px w-20 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+
+      <p class="text-sm leading-relaxed text-muted sm:text-base">
+        Malam makin larut, sayang. Sebelum mata terpejam, adek bikin halaman kecil ini khusus buat Abg—biar Abg tahu betapa berartinya Abg buat adek.
+      </p>
+
+      <div class="mt-8">
+        <button
+          onclick="openLetter()"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-goldsoft px-7 py-3.5 text-sm font-semibold text-midnight shadow-lg transition duration-300 hover:scale-[1.02] hover:brightness-105 active:scale-95"
+        >
+          <span>Buka Pesan Buat Abg</span>
+          <span aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISI PESAN (Muncul setelah tombol diklik atau bisa langsung di-scroll) -->
+  <main id="letterContent" class="mx-auto max-w-xl space-y-12 px-5 pb-20 pt-6">
+
+    <!-- Surat Utama -->
+    <article class="glass-card gold-glow rounded-3xl p-6 sm:p-8 fade-in-up">
+      <div class="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+        <span class="font-serif italic text-lg text-goldsoft">Good night, Abg...</span>
+        <span class="text-xs text-muted">Dari adekmu</span>
+      </div>
+
+      <div class="space-y-4 text-sm leading-relaxed text-cream/90 sm:text-[15px]">
+        <p>
+          Sayang, terima kasih ya buat hari ini dan buat setiap perhatian kecil yang sering Abg kasih ke adek. Kadang hal sederhana dari Abg itu yang bikin hari adek terasa jauh lebih tenang.
+        </p>
+        <p>
+          Adek bersyukur banget bisa punya Abg. Cara Abg nemenin, dengerin cerita adek, dan bikin adek ngerasa disayang itu selalu punya tempat paling hangat di hati adek.
+        </p>
+        <p>
+          Kalau hari ini ada capek-capeknya atau pikiran yang bikin Abg kepikiran, taruh dulu ya malam ini. Sekarang waktunya Abg rebahan, tenangin pikiran, dan istirahat yang cukup.
+        </p>
+      </div>
+
+      <div class="mt-6 border-t border-white/10 pt-5 text-right">
+        <p class="font-serif italic text-xl text-goldsoft">Selamat malam &amp; mimpi indah, Abg sayang.</p>
+        <p class="mt-1 text-xs text-muted">— Adek yang sayang banget sama Abg</p>
+      </div>
+    </article>
+
+    <!-- Kartu Interaktif (Tap untuk membalik) -->
+    <section class="space-y-4">
+      <div class="text-center">
+        <p class="text-xs uppercase tracking-[0.22em] text-goldsoft">Ketuk Kartu</p>
+        <h2 class="mt-1 font-serif text-2xl sm:text-3xl text-cream">Bisikan Kecil Sebelum Tidur</h2>
+        <p class="mt-1 text-xs text-muted">Sentuh tiap kartu buat baca pesan di baliknya</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <!-- Kartu 1 -->
+        <div class="perspective-1000 h-44 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative h-full w-full transition-transform duration-500 transform-style-3d">
+            <div class="backface-hidden glass-card flex h-full w-full flex-col items-center justify-center rounded-2xl p-5 text-center">
+              <span class="text-2xl">🤍</span>
+              <p class="mt-2 font-serif text-xl text-goldsoft">Buat Abg</p>
+              <p class="mt-1 text-xs text-muted">Ketuk buat buka</p>
+            </div>
+            <div class="backface-hidden rotate-y-180 flex h-full w-full flex-col items-center justify-center rounded-2xl border border-gold/40 bg-navylight p-5 text-center">
+              <p class="text-sm leading-relaxed text-cream">
+                Adek nggak butuh yang sempurna, sayang. Punya Abg yang tulus dan selalu ada aja udah bikin adek ngerasa cukup.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="perspective-1000 h-44 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative h-full w-full transition-transform duration-500 transform-style-3d">
+            <div class="backface-hidden glass-card flex h-full w-full flex-col items-center justify-center rounded-2xl p-5 text-center">
+              <span class="text-2xl">✨</span>
+              <p class="mt-2 font-serif text-xl text-goldsoft">Good Night</p>
+              <p class="mt-1 text-xs text-muted">Ketuk buat buka</p>
+            </div>
+            <div class="backface-hidden rotate-y-180 flex h-full w-full flex-col items-center justify-center rounded-2xl border border-gold/40 bg-navylight p-5 text-center">
+              <p class="text-sm leading-relaxed text-cream">
+                Good night, Abg sayang. Matiin layar HP-nya kalau udah ngantuk, tarik napas pelan, semoga tidurnya nyenyak ya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penutup Manis & Balasan Cepat -->
+    <section class="glass-card rounded-3xl p-6 text-center sm:p-7">
+      <p class="font-serif text-2xl text-goldsoft">Tidur yang Nyenyak Ya, Sayang</p>
+      <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-muted sm:text-sm">
+        Besok kita lanjut lagi ceritanya. Sekarang Abg istirahat dulu ya—adek doain selalu yang terbaik buat Abg.
+      </p>
+
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <button
+          onclick="showSweetReply()"
+          class="w-full sm:w-auto rounded-full border border-gold/50 bg-gold/15 px-6 py-2.5 text-xs font-medium text-goldsoft transition hover:bg-gold/25"
+        >
+          Kalau Abg Sudah Baca, Klik Ini ✨
+        </button>
+      </div>
+
+      <p id="replyNote" class="mt-4 hidden text-xs sm:text-sm text-cream/90">
+        Peluk jauh buat Abg sayang. Good night, sleep tight, and sweet dreams! 🌙💫
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    function openLetter() {
+      const target = document.getElementById('letterContent');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showSweetReply() {
+      const note = document.getElementById('replyNote');
+      note.classList.remove('hidden');
+    }
+
+    // Musik latar ambient lembut menggunakan Tone.js
+    let isPlaying = false;
+    let synth = null;
+    let loop = null;
+
+    async function toggleMusic() {
+      const dot = document.getElementById('musicDot');
+      const label = document.getElementById('musicLabel');
+
+      if (!synth) {
+        await Tone.start();
+        synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' },
+          envelope: {
+            attack: 1.2,
+            decay: 1.5,
+            sustain: 0.4,
+            release: 2.5
+          },
+          volume: -18
+        }).toDestination();
+
+        const chords = [
+          ['C4', 'E4', 'G4', 'B4'],
+          ['A3', 'C4', 'E4', 'G4'],
+          ['F3', 'A3', 'C4', 'E4'],
+          ['G3', 'B3', 'D4', 'F4']
+        ];
+        let step = 0;
+
+        loop = new Tone.Loop((time) => {
+          synth.triggerAttackRelease(chords[step % chords.length], '2n', time);
+          step++;
+        }, '2m');
+      }
+
+      if (!isPlaying) {
+        await Tone.start();
+        Tone.Transport.start();
+        loop.start(0);
+        isPlaying = true;
+        dot.classList.remove('bg-muted');
+        dot.classList.add('bg-goldsoft');
+        label.textContent = 'Jeda Musik';
+      } else {
+        Tone.Transport.pause();
+        isPlaying = false;
+        dot.classList.remove('bg-goldsoft');
+        dot.classList.add('bg-muted');
+        label.textContent = 'Musik Malam';
+      }
+    }
+  </script>
+</body>
+</html>
